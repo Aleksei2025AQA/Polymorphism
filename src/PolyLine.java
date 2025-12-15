@@ -1,4 +1,4 @@
-public class PolyLine {
+public class PolyLine implements Measurable {
     protected Point[] points;
 
     public PolyLine(Point[] points) {
@@ -11,7 +11,8 @@ public class PolyLine {
         }
     }
 
-    public double length() {
+    @Override
+    public double getLength() {
         double totalLength = 0;
         for (int i = 0; i < points.length - 1; i++) {
             totalLength += points[i].distanceTo(points[i + 1]);
@@ -21,13 +22,6 @@ public class PolyLine {
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder("Ломаная: ");
-        for (int i = 0; i < points.length; i++) {
-            sb.append(points[i]);
-            if (i < points.length - 1) {
-                sb.append(" -> ");
-            }
-        }
-        return sb.toString();
+        return "Обычная ломаная";
     }
 }

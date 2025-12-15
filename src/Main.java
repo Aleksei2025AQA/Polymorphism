@@ -1,48 +1,30 @@
 public class Main {
     public static void main(String[] args) {
+        System.out.println("=== Измерение длины ===\n");
 
         Point p1 = new Point(0, 0);
         Point p2 = new Point(0, 4);
         Point p3 = new Point(3, 4);
         Point p4 = new Point(3, 0);
 
+        Measurable[] shapes = new Measurable[3];
 
-        System.out.println("1. Обычная ломаная:");
+        shapes[0] = new Line(p1, p2);
+
         Point[] points1 = {p1, p2, p3, p4};
-        PolyLine polyLine = new PolyLine(points1);
-        System.out.println("   " + polyLine);
-        System.out.println("   Длина: " + polyLine.length());
+        shapes[1] = new PolyLine(points1);
 
+        Point[] points2 = {p1, p2, p3, p4, new Point(0, 0)}; // new Point(0, 0) вместо p1
+        shapes[2] = new ClosedPolyLine(points2);
 
-        System.out.println("\n2. Замкнутая ломаная:");
-        Point[] points2 = {p1, p2, p3, p4, p1};
-        ClosedPolyLine closedPolyLine = new ClosedPolyLine(points2);
-        System.out.println("   " + closedPolyLine);
-        System.out.println("   Длина: " + closedPolyLine.length());
+        System.out.println("Результаты измерения длины:");
+        printLengths(shapes);
+    }
 
-        System.out.println("\n3. Полиморфизм:");
-        PolyLine line = closedPolyLine;
-        System.out.println("   Через переменную PolyLine: " + line);
-        System.out.println("   Длина (вызовется переопределенный метод): " + line.length());
-
-
-        System.out.println("\n4. Проверка обработки ошибок:");
-
-        try {
-            Point[] wrongPoints = {p1, p2, p3};
-            new ClosedPolyLine(wrongPoints);
-            System.out.println("   ОШИБКА: не должно быть создано");
-        } catch (IllegalArgumentException e) {
-            System.out.println("   ✓ Ошибка: " + e.getMessage());
+    public static void printLengths(Measurable[] measurables) {
+        for (int i = 0; i < measurables.length; i++) {
+            System.out.println((i + 1) + ". " + measurables[i] +
+                    ": длина = " + measurables[i].getLength());
         }
-
-        try {
-            Point[] tooFewPoints = {p1, p1};
-            new ClosedPolyLine(tooFewPoints);
-            System.out.println("   ОШИБКА: не должно быть создано");
-        } catch (IllegalArgumentException e) {
-            System.out.println("   ✓ Ошибка: " + e.getMessage());
-        }
-
     }
 }
